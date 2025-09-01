@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Results</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    .center-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-box, .result-box {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 800px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #007bff;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    button {
+      padding: 10px 15px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    img {
+      width: 100%;
+      max-width: 750px;
+      border-radius: 8px;
+      margin: 15px 0;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN PAGE -->
+  <div class="center-box" id="login-section">
+    <div class="login-box">
+      <h2>Login</h2>
+      <input type="text" id="username" placeholder="Username"><br>
+      <input type="password" id="password" placeholder="Password"><br>
+      <button onclick="login()">Login</button>
+      <p id="error" class="error"></p>
+    </div>
+  </div>
+
+  <!-- RESULTS PAGE (Hidden until login) -->
+  <div class="center-box" id="results-section" style="display:none; padding:20px;">
+    <div class="result-box">
+      <h2>My Grade Card</h2>
+      <img src="result1.jpg" alt="Grade Card Semester I">
+      <img src="result2.jpg" alt="Grade Card Semester II">
+      <br>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      let user = document.getElementById("username").value;
+      let pass = document.getElementById("password").value;
+
+      if(user === "admin" && pass === "1234") {
+        document.getElementById("login-section").style.display = "none";
+        document.getElementById("results-section").style.display = "flex";
+      } else {
+        document.getElementById("error").innerText = "Invalid Username or Password!";
+      }
+    }
+
+    function logout() {
+      document.getElementById("results-section").style.display = "none";
+      document.getElementById("login-section").style.display = "flex";
+      document.getElementById("username").value = "";
+      document.getElementById("password").value = "";
+      document.getElementById("error").innerText = "";
+    }
+  </script>
+</body>
+</html>
